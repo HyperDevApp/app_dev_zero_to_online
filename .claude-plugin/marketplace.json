@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "app-dev-zero-to-online-marketplace",
+  "owner": {
+    "name": "HyperDevApp"
+  },
+  "plugins": [
+    {
+      "name": "app_dev_zero_to_online",
+      "source": ".",
+      "description": "Walks the user from zero to a live, online app via a nine-phase, twenty-six-step Claude Code development process. Data-driven via data/app_development_steps.json.",
+      "version": "1.0.0",
+      "keywords": ["scaffolding", "tdd", "monorepo", "workflow", "claude-code", "zero-to-online"],
+      "license": "MIT",
+      "author": {
+        "name": "HyperDevApp"
+      }
+    }
+  ]
+}

@@ -6,9 +6,22 @@ The entire workflow is data-driven by [`data/app_development_steps.json`](./data
 
 ## Install
 
-### As a Claude Code plugin
+### Option A — via the Claude Code marketplace (recommended)
 
-Clone (or symlink) into your local plugins directory and restart Claude Code:
+```
+/plugin marketplace add HyperDevApp/app_dev_zero_to_online
+/plugin install app_dev_zero_to_online@app-dev-zero-to-online-marketplace
+```
+
+This gives you version pinning and one-command updates.
+
+### Option B — `--plugin-url` (one-shot)
+
+```bash
+claude --plugin-url https://github.com/HyperDevApp/app_dev_zero_to_online
+```
+
+### Option C — clone or symlink into ~/.claude/plugins/
 
 ```bash
 git clone https://github.com/HyperDevApp/app_dev_zero_to_online ~/.claude/plugins/app_dev_zero_to_online
