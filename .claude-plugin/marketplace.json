@@ -1,13 +1,17 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "app-dev-zero-to-online-marketplace",
+  "description": "Single-plugin marketplace hosting app_dev_zero_to_online — a guided nine-phase, twenty-six-step Claude Code dialog that takes a project from zero to a live, online app.",
   "owner": {
     "name": "HyperDevApp"
   },
   "plugins": [
     {
       "name": "app_dev_zero_to_online",
-      "source": ".",
+      "source": {
+        "source": "github",
+        "repo": "HyperDevApp/app_dev_zero_to_online"
+      },
       "description": "Walks the user from zero to a live, online app via a nine-phase, twenty-six-step Claude Code development process. Data-driven via data/app_development_steps.json.",
       "version": "1.0.0",
       "keywords": ["scaffolding", "tdd", "monorepo", "workflow", "claude-code", "zero-to-online"],
