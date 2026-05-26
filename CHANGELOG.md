@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file. The format 
 ### Added
 - Initial release.
 - Plugin manifest under `.claude-plugin/plugin.json`.
-- Data-driven workflow with 9 phases and 26 steps in `data/app_development_steps.json`.
+- Data-driven workflow with 9 phases and 26 steps in `data/app-development-steps.json`.
 - Slash commands `/app-dev`, `/app-dev-status`, `/app-dev-reset`.
 - Single-step dialog executor agent (`agents/app-dev-dialog.md`).
 - `app-dev-process` skill.

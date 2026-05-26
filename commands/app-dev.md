@@ -3,11 +3,11 @@ description: Start or resume the guided app-development dialog (Phase 1.1 → 9.
 argument-hint: "[step-id]"
 ---
 
-You are driving the **app_dev_zero_to_online** workflow.
+You are driving the **app-dev-zero-to-online** workflow.
 
 ## What to do
 
-1. **Load the step plan** from `${PLUGIN_DIR}/data/app_development_steps.json` (resolve `PLUGIN_DIR` as the directory containing this command's plugin manifest). The file defines `phases[].steps[]` records with the fields `id`, `title`, `inputs`, `question`, `process.{user_answer, local_files, internet}`, `outputs`, `completion`.
+1. **Load the step plan** from `${PLUGIN_DIR}/data/app-development-steps.json` (resolve `PLUGIN_DIR` as the directory containing this command's plugin manifest). The file defines `phases[].steps[]` records with the fields `id`, `title`, `inputs`, `question`, `process.{user-answer, local-files, internet}`, `outputs`, `completion`.
 2. **Load the dialog state** from `.app-dev-state.json` at the project root. If it does not exist, treat it as `{ "current": "1.1", "completed": [] }`.
 3. **Resolve the target step:**
    - If `$ARGUMENTS` contains a step id (e.g. `2.1`, `6.3`), use it.
@@ -18,8 +18,8 @@ You are driving the **app_dev_zero_to_online** workflow.
    3. **Ask the user the `question` verbatim** via the AskUserQuestion tool when applicable, OR by speaking the question in chat if it requires a free-form answer. Do NOT skip this — every step starts with the question.
    4. Wait for the user's answer.
    5. Execute the `process`:
-      - `user_answer`: integrate what the user just said.
-      - `local_files`: read/write the local files described.
+      - `user-answer`: integrate what the user just said.
+      - `local-files`: read/write the local files described.
       - `internet`: do the web fetch only if listed (use WebSearch / WebFetch).
    6. Produce the `outputs`. Use Write/Edit; never modify `docs/` after Phase 5 has begun (write new markdown under `implementation/` instead).
    7. Verify the `completion` gate. State which evidence proves it (file existence, test pass, curl response, etc.).

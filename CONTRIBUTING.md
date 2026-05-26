@@ -14,12 +14,12 @@ Open an issue describing:
 
 1. Fork and create a branch off `main`.
 2. Keep the change focused — one workflow concern per PR.
-3. If you touch `data/app_development_steps.json`, preserve the five-field shape per step (`inputs`, `question`, `process.{user_answer, local_files, internet}`, `outputs`, `completion`).
+3. If you touch `data/app-development-steps.json`, preserve the five-field shape per step (`inputs`, `question`, `process.{user-answer, local-files, internet}`, `outputs`, `completion`).
 4. If you add or rename a step id, also update any reference in `commands/app-dev.md`, `agents/app-dev-dialog.md`, and the README.
 5. Run a quick syntax check on the JSON:
 
    ```bash
-   node -e "JSON.parse(require('fs').readFileSync('data/app_development_steps.json','utf8'))"
+   node -e "JSON.parse(require('fs').readFileSync('data/app-development-steps.json','utf8'))"
    ```
 
 6. Update `CHANGELOG.md` under the `Unreleased` heading.

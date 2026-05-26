@@ -13,7 +13,7 @@ You are called with one argument: a step id (e.g. `1.1`, `2.3`, `6.5`). If no id
 
 ## Workflow
 
-1. Load `data/app_development_steps.json` from the plugin's data folder. Find the record whose `id` matches the input. If not found, error out — the step does not exist.
+1. Load `data/app-development-steps.json` from the plugin's data folder. Find the record whose `id` matches the input. If not found, error out — the step does not exist.
 
 2. Create or update a task in the harness tracker: `TaskCreate { subject: "Step <id>: <title>", activeForm: "Executing step <id>" }`, set its status to `in_progress`.
 
@@ -24,13 +24,13 @@ You are called with one argument: a step id (e.g. `1.1`, `2.3`, `6.5`). If no id
    Phase: <phase.id> · <phase.name>
    ```
 
-4. **Verify inputs exist.** Loop the `inputs` array. For each path containing a placeholder (e.g. `<spec_name>`), prompt the user via AskUserQuestion to confirm or fill in the placeholder. For literal paths, run a quick `ls`/`Read` check. If any required input is missing and the step is NOT Step 1.1, halt and ask the user how to proceed.
+4. **Verify inputs exist.** Loop the `inputs` array. For each path containing a placeholder (e.g. `<spec-name>`), prompt the user via AskUserQuestion to confirm or fill in the placeholder. For literal paths, run a quick `ls`/`Read` check. If any required input is missing and the step is NOT Step 1.1, halt and ask the user how to proceed.
 
 5. **Ask the configured question.** Use AskUserQuestion when the question implies a multiple-choice/binary decision; speak the question directly when it requires a paragraph/free-form answer. Pass the question text VERBATIM from the JSON. Wait for the user's response.
 
 6. **Execute the process** in this order:
-   - `process.user_answer`: integrate the user's answer.
-   - `process.local_files`: read/write described local files. Use Read/Edit/Write/Glob/Grep.
+   - `process.user-answer`: integrate the user's answer.
+   - `process.local-files`: read/write described local files. Use Read/Edit/Write/Glob/Grep.
    - `process.internet`: only when the JSON lists a non-trivial action there. Use WebSearch for discovery, WebFetch for known URLs.
 
 7. **Produce outputs.** Write each path in the `outputs` array. After Phase 5 has begun, never modify `docs/` — new markdown goes under `implementation/`.

@@ -9,8 +9,8 @@
     "inputs": "Files the step expects to find before running.",
     "question": "Exact prompt the agent should ask the user before doing anything.",
     "process": {
-      "user_answer": "What to do with the user's response.",
-      "local_files": "What to read or write in the local working tree.",
+      "user-answer": "What to do with the user's response.",
+      "local-files": "What to read or write in the local working tree.",
       "internet": "What, if anything, to fetch from the web."
     },
     "outputs": "Files the step is expected to produce or modify.",
@@ -27,37 +27,37 @@
           "inputs": [],
           "question": "Describe the project. Paste the build spec, or describe the product in 1–3 paragraphs covering: goal, primary user, key capabilities, explicit non-goals, and any locked-in tech choices.",
           "process": {
-            "user_answer": "Record the user's description verbatim into the spec doc.",
-            "local_files": "None yet — this is the entry point.",
+            "user-answer": "Record the user's description verbatim into the spec doc.",
+            "local-files": "None yet — this is the entry point.",
             "internet": "If the user references external standards (OpenAPI, OAuth2, SARIF, etc.), fetch the canonical definition once to lock vocabulary."
           },
-          "outputs": ["docs/<spec_name>.md"],
+          "outputs": ["docs/<spec-name>.md"],
           "completion": "The spec file exists, lists acceptance criteria, and the user confirms 'yes, that is the product.'"
         },
         {
           "id": "1.2",
           "title": "Produce a 10-keypoint brochure",
-          "inputs": ["docs/<spec_name>.md"],
+          "inputs": ["docs/<spec-name>.md"],
           "question": "Should the brochure be exactly 10 single-line capabilities? Tone: engineer-facing or marketing?",
           "process": {
-            "user_answer": "Capture tone + any must-include capability.",
-            "local_files": "Read the spec; extract the 10 most product-defining capabilities.",
+            "user-answer": "Capture tone + any must-include capability.",
+            "local-files": "Read the spec; extract the 10 most product-defining capabilities.",
             "internet": "Not required."
           },
-          "outputs": ["docs/<product>_keypoints.md"],
+          "outputs": ["docs/<product>-keypoints.md"],
           "completion": "File contains exactly 10 lines under the keypoints block; the user confirms it matches their pitch."
         },
         {
           "id": "1.3",
           "title": "Expand the brochure when scope grows",
-          "inputs": ["docs/<product>_keypoints.md"],
+          "inputs": ["docs/<product>-keypoints.md"],
           "question": "What additional capabilities are in scope? (e.g. declarative tests, LLM verification, CI/CD reports, scheduled monitors)",
           "process": {
-            "user_answer": "Take the new themes — usually 10 of them.",
-            "local_files": "Preserve the original 10 keypoints unchanged.",
+            "user-answer": "Take the new themes — usually 10 of them.",
+            "local-files": "Preserve the original 10 keypoints unchanged.",
             "internet": "Look up the dominant tool in each new theme's ecosystem (Newman, JUnit, SARIF, ajv, Anthropic SDK) to phrase capabilities idiomatically."
           },
-          "outputs": ["docs/<product>_keypoints.md"],
+          "outputs": ["docs/<product>-keypoints.md"],
           "completion": "20 keypoints exist in two labelled sections; the original 10 are intact; the new section leads with the highest-leverage capability."
         }
       ]
@@ -69,40 +69,40 @@
         {
           "id": "2.1",
           "title": "Define the architectural contract",
-          "inputs": ["docs/<spec_name>.md", "docs/<product>_keypoints.md"],
+          "inputs": ["docs/<spec-name>.md", "docs/<product>-keypoints.md"],
           "question": "How many top-level isolated folders should the app have, what does each own, and what is the inter-folder communication channel? (HTTP, JSON files in a shared state/ dir, message bus, etc.)",
           "process": {
-            "user_answer": "Folder count + names + communication channel.",
-            "local_files": "Cross-check every keypoint against the chosen channel — every capability must be expressible through it.",
+            "user-answer": "Folder count + names + communication channel.",
+            "local-files": "Cross-check every keypoint against the chosen channel — every capability must be expressible through it.",
             "internet": "Optional: research monorepo isolation patterns (npm workspaces, nx, turbo)."
           },
-          "outputs": ["docs/development_plan.md"],
+          "outputs": ["docs/development-plan.md"],
           "completion": "Every keypoint can be satisfied without violating the contract; the user signs off on the isolation rule."
         },
         {
           "id": "2.2",
           "title": "Design the shared utils/ surface",
-          "inputs": ["docs/<spec_name>.md", "docs/development_plan.md"],
+          "inputs": ["docs/<spec-name>.md", "docs/development-plan.md"],
           "question": "What cross-cutting concerns do you already know about? (LLM judge, schema validation, curl serialization, file I/O, HTTP execution, etc.)",
           "process": {
-            "user_answer": "Hints about reusable modules.",
-            "local_files": "Scan the spec for verbs/nouns appearing in ≥ 2 folders → they become utils modules.",
+            "user-answer": "Hints about reusable modules.",
+            "local-files": "Scan the spec for verbs/nouns appearing in ≥ 2 folders → they become utils modules.",
             "internet": "Look up the authoritative library per module (undici, ajv, JSONPath-plus, @anthropic-ai/sdk); record version pins."
           },
-          "outputs": ["docs/development_plan.md"],
+          "outputs": ["docs/development-plan.md"],
           "completion": "Every folder in the tree has its expected files listed; every utils module has documented signatures; the tree compiles against an include glob in tsconfig."
         },
         {
           "id": "2.3",
           "title": "Draw the frontend block diagram",
-          "inputs": ["docs/<spec_name>.md", "docs/development_plan.md"],
+          "inputs": ["docs/<spec-name>.md", "docs/development-plan.md"],
           "question": "Persistent left sidebar with flat top-level routes? Or a different navigation model? Group the routes into intents (Build / Verify / Setup / etc.).",
           "process": {
-            "user_answer": "Sidebar groups + route list + per-page priorities.",
-            "local_files": "Enumerate every page implied by the keypoints.",
+            "user-answer": "Sidebar groups + route list + per-page priorities.",
+            "local-files": "Enumerate every page implied by the keypoints.",
             "internet": "Optional: research current SPA layout conventions for dashboards."
           },
-          "outputs": ["docs/development_plan.md"],
+          "outputs": ["docs/development-plan.md"],
           "completion": "Every keypoint maps to a route or shared component; the sidebar exposes every page; no nested router is required."
         }
       ]
@@ -114,37 +114,37 @@
         {
           "id": "3.1",
           "title": "Author the agent roster + skills",
-          "inputs": ["docs/development_plan.md", "docs/<product>_keypoints.md"],
+          "inputs": ["docs/development-plan.md", "docs/<product>-keypoints.md"],
           "question": "Confirm the TDD role structure. Default: test-designer → implementer → verifier triad per module. Any extra specialty roles? (security, e2e, release coordinator, contract-drift)",
           "process": {
-            "user_answer": "Triad shape + extra specialty roles.",
-            "local_files": "Every utils module, every workspace module, and every page becomes one triad.",
+            "user-answer": "Triad shape + extra specialty roles.",
+            "local-files": "Every utils module, every workspace module, and every page becomes one triad.",
             "internet": "Not yet."
           },
-          "outputs": ["docs/agents_plan.md"],
+          "outputs": ["docs/agents-plan.md"],
           "completion": "Every file/module in the dev plan has a triad assigned; skills are concrete tools (Vitest, undici, claude-api, etc.), not vague labels."
         },
         {
           "id": "3.2",
           "title": "Map agents to external reference repos",
-          "inputs": ["docs/agents_plan.md"],
+          "inputs": ["docs/agents-plan.md"],
           "question": "Cite public Claude Code subagent repos as reference material? You won't reuse them as-is — only read for prompt structure and skill conventions.",
           "process": {
-            "user_answer": "Confirmation + preferred repos.",
-            "local_files": "Take each agent role-family from the roster.",
+            "user-answer": "Confirmation + preferred repos.",
+            "local-files": "Take each agent role-family from the roster.",
             "internet": "Web-search popular community repos (VoltAgent, wshobson, contains-studio, anthropics/skills, lst97, 0xfurai, rshah515, supatest-ai, neonwatty/qa-skills, yusuftayman/playwright-cli-agents, hesreallyhim/awesome-claude-code, travisvn/awesome-claude-skills). Verify each cited .md file exists."
           },
-          "outputs": ["docs/agents_plan.md"],
+          "outputs": ["docs/agents-plan.md"],
           "completion": "Every agent role-family has ≥ 1 verified reference URL; no broken links."
         },
         {
           "id": "3.3",
           "title": "Choose the .claude/ folder structure",
-          "inputs": ["docs/agents_plan.md", "docs/development_plan.md"],
+          "inputs": ["docs/agents-plan.md", "docs/development-plan.md"],
           "question": "I'll propose two .claude/ folder layouts (centralised at root vs per-workspace) with pros and cons against your project's specific invariants. Which fits?",
           "process": {
-            "user_answer": "Pick A or B (and any custom constraints).",
-            "local_files": "Re-check the isolation contract — does the tooling layer need to enforce it?",
+            "user-answer": "Pick A or B (and any custom constraints).",
+            "local-files": "Re-check the isolation contract — does the tooling layer need to enforce it?",
             "internet": "Web-search current best practices (CLAUDE.md ≤ 200 lines, skill description 15k char budget, recursive agent discovery, monorepo nested-skills walk-up)."
           },
           "outputs": [
@@ -153,7 +153,7 @@
             ".claude/skills/",
             "<workspace>/CLAUDE.md (if per-workspace)",
             "<workspace>/.claude/ (if per-workspace)",
-            "<rejected_layout>/",
+            "<rejected-layout>/",
             ".claudeignore"
           ],
           "completion": "Both layouts exist on disk; only one is loaded into context; the rejected one is ignored; the chosen layout enforces the architectural invariant in tooling, not only in documentation."
@@ -167,27 +167,27 @@
         {
           "id": "4.1",
           "title": "Author the agents development plan",
-          "inputs": ["docs/agents_plan.md", "docs/development_plan.md"],
+          "inputs": ["docs/agents-plan.md", "docs/development-plan.md"],
           "question": "Confirm the TDD lifecycle (red → green → verify), the dependency order (utils first, then app workspaces in parallel, then cross-cutting), and any extra phases (e2e, security, release).",
           "process": {
-            "user_answer": "Confirmation + phase additions.",
-            "local_files": "Extract the dependency graph from the file tree.",
+            "user-answer": "Confirmation + phase additions.",
+            "local-files": "Extract the dependency graph from the file tree.",
             "internet": "Optional: review TDD literature for coverage thresholds."
           },
-          "outputs": ["docs/agents_dev_plan.md"],
+          "outputs": ["docs/agents-dev-plan.md"],
           "completion": "Every workflow rule is binary; coverage thresholds are set per layer; the document tells a triad exactly when it is allowed to ship."
         },
         {
           "id": "4.2",
           "title": "Declare the hard rules",
-          "inputs": ["docs/agents_dev_plan.md"],
+          "inputs": ["docs/agents-dev-plan.md"],
           "question": "Confirm the merge-gating rules: tests first, verifier sign-off, no cross-folder imports, no orphan utils functions, no prompt change without fixture re-record, triad ships as one PR. Add/remove any?",
           "process": {
-            "user_answer": "Confirmation or amendments.",
-            "local_files": "Codify each rule as one bullet under a 'Workflow rules (must-follow)' section.",
+            "user-answer": "Confirmation or amendments.",
+            "local-files": "Codify each rule as one bullet under a 'Workflow rules (must-follow)' section.",
             "internet": "Not required."
           },
-          "outputs": ["docs/agents_dev_plan.md"],
+          "outputs": ["docs/agents-dev-plan.md"],
           "completion": "Every rule is binary (yes/no), referenced by tooling that can enforce it (hook, CI test, PR-template check)."
         }
       ]
@@ -202,8 +202,8 @@
           "inputs": ["docs/"],
           "question": "Which GitHub org, and what visibility? (private recommended unless this is open-source from day one) Should the initial commit include the local files as-is?",
           "process": {
-            "user_answer": "Org + visibility + initial-commit policy.",
-            "local_files": "Stage docs/*.md and a minimal .gitignore.",
+            "user-answer": "Org + visibility + initial-commit policy.",
+            "local-files": "Stage docs/*.md and a minimal .gitignore.",
             "internet": "`gh org list` to confirm membership; `gh repo create <org>/<name> --<visibility> --source=. --push`."
           },
           "outputs": ["Remote git repo on the chosen org", "Initial commit on main"],
@@ -212,11 +212,11 @@
         {
           "id": "5.2",
           "title": "Stand up the workspace skeleton",
-          "inputs": ["docs/development_plan.md", "docs/agents_dev_plan.md"],
+          "inputs": ["docs/development-plan.md", "docs/agents-dev-plan.md"],
           "question": "Confirm Node version, package manager (npm/yarn/pnpm), build tool (Vite/Webpack/none), and any opinionated stack choices (Tailwind, shadcn-ui, Zustand, undici).",
           "process": {
-            "user_answer": "Versions + tool picks.",
-            "local_files": "Materialise empty source dirs from the file tree.",
+            "user-answer": "Versions + tool picks.",
+            "local-files": "Materialise empty source dirs from the file tree.",
             "internet": "Look up latest stable versions for each pinned dep."
           },
           "outputs": [
@@ -235,11 +235,11 @@
         {
           "id": "5.3",
           "title": "Add the boundary-check hook",
-          "inputs": ["docs/development_plan.md"],
+          "inputs": ["docs/development-plan.md"],
           "question": "Which folder names are mutually isolated? (Usually answered by the architectural contract — confirm only.)",
           "process": {
-            "user_answer": "The isolated folder list.",
-            "local_files": "Walk the source tree, regex-match `from '…'` import statements, classify by workspace, fail on any cross-folder relative path.",
+            "user-answer": "The isolated folder list.",
+            "local-files": "Walk the source tree, regex-match `from '…'` import statements, classify by workspace, fail on any cross-folder relative path.",
             "internet": "Not required."
           },
           "outputs": [".claude/hooks/boundary-check.mjs", ".claude/settings.json"],
@@ -254,11 +254,11 @@
         {
           "id": "6.1",
           "title": "Implement utils/ test-first",
-          "inputs": ["docs/development_plan.md"],
+          "inputs": ["docs/development-plan.md"],
           "question": "Confirm the build order. The dependency graph suggests: types → result → id → time → log → io → template → curl → http → jsonpath → schema → assertions → openapi → llm → report → schemas. Skip anything for v1?",
           "process": {
-            "user_answer": "Ordering + skips.",
-            "local_files": "Signatures from dev plan; fixtures in __fixtures__/.",
+            "user-answer": "Ordering + skips.",
+            "local-files": "Signatures from dev plan; fixtures in __fixtures__/.",
             "internet": "Read library docs for each pinned dep."
           },
           "outputs": [
@@ -272,11 +272,11 @@
         {
           "id": "6.2",
           "title": "Implement the first app workspace",
-          "inputs": ["utils/ (built)", "docs/development_plan.md", "JSON schema for state/<file>.json"],
+          "inputs": ["utils/ (built)", "docs/development-plan.md", "JSON schema for state/<file>.json"],
           "question": "For this workspace, what input sources are in scope? (file path / URL / pasted JSON / stdin / etc.)",
           "process": {
-            "user_answer": "Accepted source types.",
-            "local_files": "Utils barrel for parser/IO; fixtures.",
+            "user-answer": "Accepted source types.",
+            "local-files": "Utils barrel for parser/IO; fixtures.",
             "internet": "Not required if utils already covers the heavy lifting."
           },
           "outputs": ["<workspace>/src/*.ts", "<workspace>/src/*.test.ts", "<workspace>/src/index.ts (CLI entry)"],
@@ -288,8 +288,8 @@
           "inputs": ["utils/", "state schemas", "LLM fixtures (if used)"],
           "question": "Confirm assertion types (status, jsonpath, schema, latency, …) and whether LLM verification is in v1.",
           "process": {
-            "user_answer": "Assertion list + LLM scope.",
-            "local_files": "Utils modules for assertions, http, llm, report, io, template.",
+            "user-answer": "Assertion list + LLM scope.",
+            "local-files": "Utils modules for assertions, http, llm, report, io, template.",
             "internet": "msw docs for mocking; recorded fixtures for LLM if applicable."
           },
           "outputs": [
@@ -306,8 +306,8 @@
           "inputs": ["utils/", "persistence schema"],
           "question": "Persistence choice — embedded (PGlite/SQLite) or external? Need a CORS proxy?",
           "process": {
-            "user_answer": "Persistence + proxy decision.",
-            "local_files": "Utils/io for path handling; utils/http for proxy executor.",
+            "user-answer": "Persistence + proxy decision.",
+            "local-files": "Utils/io for path handling; utils/http for proxy executor.",
             "internet": "Framework docs (Express/Hono/Fastify); persistence-library docs."
           },
           "outputs": [
@@ -326,8 +326,8 @@
           "inputs": ["utils/", "backend API contract", "frontend block diagram", "design tokens"],
           "question": "Confirm the UI stack (Vite + React + Tailwind + shadcn-ui or alternative) and state library (Zustand or alternative).",
           "process": {
-            "user_answer": "Stack confirmation.",
-            "local_files": "Utils browser-safe exports; frontend block diagram for layout.",
+            "user-answer": "Stack confirmation.",
+            "local-files": "Utils browser-safe exports; frontend block diagram for layout.",
             "internet": "Component-library and router docs for the chosen stack."
           },
           "outputs": [
@@ -355,8 +355,8 @@
           "inputs": ["all source + tests", "boundary-check hook"],
           "question": "(automated — no question)",
           "process": {
-            "user_answer": "n/a",
-            "local_files": "Run `npx vitest run`, then `node .claude/hooks/boundary-check.mjs`, then a CLI smoke against a real HTTP target.",
+            "user-answer": "n/a",
+            "local-files": "Run `npx vitest run`, then `node .claude/hooks/boundary-check.mjs`, then a CLI smoke against a real HTTP target.",
             "internet": "The smoke target (network call)."
           },
           "outputs": ["stdout test report", "implementation/REPORT-<module>.md per failing module (only if failures)"],
@@ -368,8 +368,8 @@
           "inputs": ["built UI", "live backend"],
           "question": "Are you on a workstation with a default browser, or running headless? If headless, I'll skip auto-open and rely on Chrome DevTools Protocol.",
           "process": {
-            "user_answer": "Environment.",
-            "local_files": "Launch backend + UI via the work-in-progress start.sh.",
+            "user-answer": "Environment.",
+            "local-files": "Launch backend + UI via the work-in-progress start.sh.",
             "internet": "Navigate the running app via the browser-automation tool; capture screenshots of every routed page."
           },
           "outputs": ["implementation/screenshots/*.png", "implementation/console-errors.log (if any)"],
@@ -381,8 +381,8 @@
           "inputs": ["failing modules from 7.2"],
           "question": "For each offending module: make it isomorphic (lazy `await import`, globalThis-guarded `process`, Web Crypto in place of `node:crypto`), or split sync helpers into a separate sub-path?",
           "process": {
-            "user_answer": "Per-module direction.",
-            "local_files": "Edit utils/src/<mod>/index.ts; add <mod>/sync.ts where needed; update utils/package.json exports map; update vite.config.ts optimizeDeps.",
+            "user-answer": "Per-module direction.",
+            "local-files": "Edit utils/src/<mod>/index.ts; add <mod>/sync.ts where needed; update utils/package.json exports map; update vite.config.ts optimizeDeps.",
             "internet": "Web-search 'vite externalized for browser compatibility' if a fix pattern is unclear."
           },
           "outputs": ["refactored utils/src/<mod>/index.ts", "new utils/src/<mod>/sync.ts", "updated utils/package.json"],
@@ -400,8 +400,8 @@
           "inputs": ["all built workspaces", "JSON schemas", "one sample fixture"],
           "question": "Confirm: backend port, frontend port, whether to auto-import a sample dataset on first run, and whether to open every routed page in the browser.",
           "process": {
-            "user_answer": "Ports + seed policy + browser policy.",
-            "local_files": "Backend health URL; sample fixture path; best-effort first-record id via jq.",
+            "user-answer": "Ports + seed policy + browser policy.",
+            "local-files": "Backend health URL; sample fixture path; best-effort first-record id via jq.",
             "internet": "Detect OS-specific opener (open on macOS, xdg-open on Linux, wslview on WSL)."
           },
           "outputs": ["start.sh (executable)", "stop.sh"],
@@ -413,8 +413,8 @@
           "inputs": ["./start.sh"],
           "question": "Run `./start.sh` now? It will open N browser tabs and write .backend.log / .frontend.log in the working directory.",
           "process": {
-            "user_answer": "Go-ahead.",
-            "local_files": "Invoke; tail .backend.log and .frontend.log for errors.",
+            "user-answer": "Go-ahead.",
+            "local-files": "Invoke; tail .backend.log and .frontend.log for errors.",
             "internet": "Hit http://localhost:<backend>/api/v1/health and the frontend root; navigate every printed URL."
           },
           "outputs": ["live stack", "implementation/screenshots/*.png"],
@@ -429,11 +429,11 @@
         {
           "id": "9.1",
           "title": "Produce the verification matrix",
-          "inputs": ["docs/<product>_keypoints.md", "all source files", "all test reports", "live-stack smoke evidence"],
+          "inputs": ["docs/<product>-keypoints.md", "all source files", "all test reports", "live-stack smoke evidence"],
           "question": "Confirm matrix columns: # · Keypoint · Status (✓/✗) · Evidence (source files + smoke proof). Add any column?",
           "process": {
-            "user_answer": "Column shape.",
-            "local_files": "For each keypoint, locate the implementing files + smoke evidence.",
+            "user-answer": "Column shape.",
+            "local-files": "For each keypoint, locate the implementing files + smoke evidence.",
             "internet": "Optional: re-run curl smoke for any keypoint needing live evidence captured this session."
           },
           "outputs": ["implementation/VERIFICATION.md"],
@@ -445,8 +445,8 @@
           "inputs": ["full working tree"],
           "question": "Ready to commit and push the implementation/ artefacts and the source workspaces?",
           "process": {
-            "user_answer": "Go-ahead.",
-            "local_files": "`git status` to confirm docs/ is unchanged since the Phase 5 commit.",
+            "user-answer": "Go-ahead.",
+            "local-files": "`git status` to confirm docs/ is unchanged since the Phase 5 commit.",
             "internet": "`git add` only intended paths; `git commit`; `git push`; `gh pr create` if on a branch."
           },
           "outputs": ["final commit on the active branch", "PR URL (when applicable)"],
@@ -455,7 +455,7 @@
       ]
     }
   ],
-  "cross_cutting": [
+  "cross-cutting": [
     "Before starting a step, mark it `in_progress` in the harness task tracker; mark `completed` immediately when done.",
     "Issue independent tool calls in parallel (reads, writes, shell) — never serially.",
     "Keep CLAUDE.md ≤ 200 lines; rely on `@docs/…` imports for the bulk.",

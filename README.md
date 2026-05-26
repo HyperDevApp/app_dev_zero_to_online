@@ -1,11 +1,11 @@
-# app_dev_zero_to_online
+# app-dev-zero-to-online
 
 > A Claude Code plugin that takes a project **from zero to a live, online app** through a guided dialog. Nine phases, twenty-six steps. Each step is one dialog turn — it asks a single question, gathers the inputs, performs the configured work, and confirms a binary completion gate before advancing.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-blueviolet.svg)](https://code.claude.com/docs/en/plugins)
 
-The entire workflow lives in [`data/app_development_steps.json`](./data/app_development_steps.json) — edit the JSON to retune questions, swap reference repos, change completion gates, or extend the workflow. No code changes required.
+The entire workflow lives in [`data/app-development-steps.json`](./data/app-development-steps.json) — edit the JSON to retune questions, swap reference repos, change completion gates, or extend the workflow. No code changes required.
 
 ---
 
@@ -18,8 +18,8 @@ Requires Claude Code v2.1.108 or later (`claude --version`).
 In any Claude Code session:
 
 ```
-/plugin marketplace add HyperDevApp/app_dev_zero_to_online
-/plugin install app_dev_zero_to_online@app-dev-zero-to-online-marketplace
+/plugin marketplace add HyperDevApp/app-dev-zero-to-online
+/plugin install app-dev-zero-to-online@app-dev-zero-to-online-marketplace
 ```
 
 You get version pinning + `/plugin marketplace update` for one-command upgrades.
@@ -27,7 +27,7 @@ You get version pinning + `/plugin marketplace update` for one-command upgrades.
 ### Option B — one-shot via `--plugin-url`
 
 ```bash
-claude --plugin-url https://github.com/HyperDevApp/app_dev_zero_to_online
+claude --plugin-url https://github.com/HyperDevApp/app-dev-zero-to-online
 ```
 
 The plugin is active only for that session. Useful for evaluation without persisting anything.
@@ -35,13 +35,13 @@ The plugin is active only for that session. Useful for evaluation without persis
 ### Option C — clone or symlink into `~/.claude/plugins/`
 
 ```bash
-git clone https://github.com/HyperDevApp/app_dev_zero_to_online ~/.claude/plugins/app_dev_zero_to_online
+git clone https://github.com/HyperDevApp/app-dev-zero-to-online ~/.claude/plugins/app-dev-zero-to-online
 ```
 
 Or symlink from anywhere on disk:
 
 ```bash
-ln -s "$(pwd)/app_dev_zero_to_online" ~/.claude/plugins/app_dev_zero_to_online
+ln -s "$(pwd)/app-dev-zero-to-online" ~/.claude/plugins/app-dev-zero-to-online
 ```
 
 Restart Claude Code and the manifest, slash commands, dialog agent, and skill are discovered automatically.
@@ -52,7 +52,7 @@ Restart Claude Code and the manifest, slash commands, dialog agent, and skill ar
 /plugin list
 ```
 
-You should see `app_dev_zero_to_online@app-dev-zero-to-online-marketplace` listed as active. Then:
+You should see `app-dev-zero-to-online@app-dev-zero-to-online-marketplace` listed as active. Then:
 
 ```
 /app-dev-status
@@ -77,7 +77,7 @@ The agent will print a header, list the step's expected inputs, then ask its que
 >
 > "Describe the project. Paste the build spec, or describe the product in 1–3 paragraphs covering: goal, primary user, key capabilities, explicit non-goals, and any locked-in tech choices."
 
-You answer. The agent writes `docs/<spec_name>.md`, verifies the completion gate, updates `.app-dev-state.json`, and offers the next step.
+You answer. The agent writes `docs/<spec-name>.md`, verifies the completion gate, updates `.app-dev-state.json`, and offers the next step.
 
 Repeat 25 more times and you have a live, online app with all four planning docs, a test-first implementation, a verification matrix, and a one-command launcher.
 
@@ -116,7 +116,7 @@ Progress lives in `.app-dev-state.json` at the project root. Add it to your `.gi
 
 ## How a step works
 
-Every step in [`data/app_development_steps.json`](./data/app_development_steps.json) follows the same five-field shape:
+Every step in [`data/app-development-steps.json`](./data/app-development-steps.json) follows the same five-field shape:
 
 ```jsonc
 {
@@ -125,11 +125,11 @@ Every step in [`data/app_development_steps.json`](./data/app_development_steps.j
   "inputs": [],
   "question": "Describe the project. …",
   "process": {
-    "user_answer": "Record the user's description verbatim …",
-    "local_files": "None yet — this is the entry point.",
+    "user-answer": "Record the user's description verbatim …",
+    "local-files": "None yet — this is the entry point.",
     "internet": "Fetch external standards once to lock vocabulary."
   },
-  "outputs": ["docs/<spec_name>.md"],
+  "outputs": ["docs/<spec-name>.md"],
   "completion": "The spec file exists, lists acceptance criteria, and the user confirms 'yes, that is the product.'"
 }
 ```
@@ -151,12 +151,12 @@ The agent never skips a question and never advances past a failing completion ga
 ## Plugin contents
 
 ```
-app_dev_zero_to_online/
+app-dev-zero-to-online/
 ├── .claude-plugin/
 │   ├── plugin.json                ← plugin manifest
 │   └── marketplace.json           ← bundled single-plugin marketplace
 ├── data/
-│   └── app_development_steps.json ← canonical workflow data (9 phases · 26 steps)
+│   └── app-development-steps.json ← canonical workflow data (9 phases · 26 steps)
 ├── commands/
 │   ├── app-dev.md                 ← /app-dev [step-id]
 │   ├── app-dev-status.md          ← /app-dev-status
@@ -176,7 +176,7 @@ app_dev_zero_to_online/
 
 ## Extending
 
-- **Add, remove, or rename a step.** Edit `data/app_development_steps.json` — preserve the five-field shape (`inputs`, `question`, `process.{user_answer, local_files, internet}`, `outputs`, `completion`). Run `claude plugin validate .` after every change.
+- **Add, remove, or rename a step.** Edit `data/app-development-steps.json` — preserve the five-field shape (`inputs`, `question`, `process.{user-answer, local-files, internet}`, `outputs`, `completion`). Run `claude plugin validate .` after every change.
 - **Change the dialog tone.** Edit `commands/app-dev.md` to rephrase the per-step header or footer.
 - **Swap the executor.** The `agents/app-dev-dialog.md` agent is intentionally generic; replace its model or expand its tool list if you need different behaviour.
 - **Add another slash command.** Drop a new `commands/<name>.md` with YAML frontmatter and a body referencing the JSON; it's discovered automatically.
@@ -195,7 +195,7 @@ If you set a session-level `/goal` describing autonomous execution, the dialog a
 |---|---|
 | `/plugin` command not found | Upgrade Claude Code (`claude --version` should be ≥ 2.1.108). |
 | Plugin doesn't show up after install | Run `/reload-plugins` or restart Claude Code. |
-| Slash commands missing | `/plugin list` should show the plugin as active; if disabled, `/plugin enable app_dev_zero_to_online`. |
+| Slash commands missing | `/plugin list` should show the plugin as active; if disabled, `/plugin enable app-dev-zero-to-online`. |
 | Need to start over | `/app-dev-reset` clears progress — your produced files are untouched. |
 | Want to validate edits to the JSON | Clone the plugin folder and run `claude plugin validate .`. |
 
