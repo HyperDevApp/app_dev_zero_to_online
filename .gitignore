@@ -1,0 +1,5 @@
+.DS_Store
+*.log
+.claude-trace
+.app-dev-state.json
+node_modules/

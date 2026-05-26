@@ -1,0 +1,8 @@
+{
+  "name": "app_dev_zero_to_online",
+  "displayName": "App Dev: Zero to Online",
+  "version": "1.0.0",
+  "description": "Walks the user from zero to a live, online app via a nine-phase, twenty-six-step Claude Code development process. Each step is one dialog turn: ask, gather inputs, perform the work, confirm completion. Backed by data/app_development_steps.json so the workflow is data-driven and editable.",
+  "keywords": ["scaffolding", "tdd", "monorepo", "workflow", "claude-code", "zero-to-online"],
+  "license": "MIT"
+}
